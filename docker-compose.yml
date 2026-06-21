@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tc_gen_php
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: college_php_db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: TCDATABASE   # Matches your code perfectly
+    volumes:
+      - db_data:/var/lib/mysql
+      # Maps your SQL folder so MySQL can read any .sql backup script inside it
+      - ./SQL:/docker-entrypoint-initdb.d 
+
+volumes:
+  db_data:
